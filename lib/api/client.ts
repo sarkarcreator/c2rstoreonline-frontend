@@ -1,4 +1,7 @@
-const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
+const apiUrl = (configuredApiUrl || (process.env.NODE_ENV === 'production'
+  ? 'https://api.c2rstore.online'
+  : 'http://localhost:4000')).replace(/\/$/, '');
 
 export class ApiError extends Error {
   constructor(message: string, public readonly status: number) { super(message); }
